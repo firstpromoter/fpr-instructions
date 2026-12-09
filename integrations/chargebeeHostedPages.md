@@ -16,8 +16,8 @@ For most websites, you can simply insert the script on the public `index.html` f
 
 ```html
 &lt;script&gt;(function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]==&apos;set&apos;?&apos;unshift&apos;:&apos;push&apos;](arguments);};})(window);
-    fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
-    fpr(&quot;click&quot;);
+fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
+fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
 ```
@@ -36,28 +36,28 @@ For most websites, you can simply insert the script on the public `index.html` f
 ```html
 &lt;script type=&quot;text/javascript&quot;&gt;
 
-    function getFPTid() {
-            return window.FPROM &amp;&amp; window.FPROM.data.tid;
+function getFPTid() {
+  return window.FPROM &amp;&amp; window.FPROM.data.tid;
+}
+function applyReferralLinks(fprom){
+  var tid = getFPTid();
+  if(!tid) return;
+  var domain=&apos;website.chargebee.com&apos;; // replace website.chargebee.com
+  var l = document.links;
+  for(var i=0; i&lt;l.length; i++) {
+    if (l[i].href &amp;&amp; l[i].href.indexOf(domain)&gt;-1){
+      var url= new URL(l[i].href);
+      url.searchParams.set(&apos;customer[cf_tid]&apos;,tid);
+      l[i].href=url
     }
-    function applyReferralLinks(fprom){
-        var tid = getFPTid();
-        if(!tid) return;
-        var domain=&apos;website.chargebee.com&apos;; // replace website.chargebee.com
-        var l = document.links;
-        for(var i=0; i&lt;l.length; i++) {
-            if (l[i].href &amp;&amp; l[i].href.indexOf(domain)&gt;-1){
-                var url= new URL(l[i].href);
-                url.searchParams.set(&apos;customer[cf_tid]&apos;,tid);
-                l[i].href=url
-            }
-          }
-    }
-    var stateCheck = setInterval(function () {
-        if (document.readyState === &quot;complete&quot;) {
-            applyReferralLinks();
-            clearInterval(stateCheck);
-        }
-    }, 100);
+  }
+}
+var stateCheck = setInterval(function () {
+  if (document.readyState === &quot;complete&quot;) {
+    applyReferralLinks();
+    clearInterval(stateCheck);
+  }
+}, 100);
 &lt;/script&gt;
 ```
 

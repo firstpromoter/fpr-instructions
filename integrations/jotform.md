@@ -49,18 +49,18 @@ function sendReferralToFirstPromoter() {
   var url = new URL(urlString);
 
   if(url.searchParams.has(&quot;email&quot;)){
-     var emailFromUrl = url.searchParams.get(&quot;email&quot;);
-      if (emailFromUrl){
-         if (window.fpr) window.fpr(&quot;referral&quot;, { email: emailFromUrl });
-      }
+    var emailFromUrl = url.searchParams.get(&quot;email&quot;);
+    if (emailFromUrl){
+      if (window.fpr) window.fpr(&quot;referral&quot;, { email: emailFromUrl });
+    }
   }
 }
 
 var stateDocumentCheck = setInterval(function(){
-    if (document.readyState === &quot;complete&quot;) {
-       clearInterval(stateDocumentCheck);
-       sendReferralToFirstPromoter();
-    }
+  if (document.readyState === &quot;complete&quot;) {
+    clearInterval(stateDocumentCheck);
+    sendReferralToFirstPromoter();
+  }
 }, 100);
 &lt;/script&gt;
 ```

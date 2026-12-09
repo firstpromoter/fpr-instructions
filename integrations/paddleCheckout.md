@@ -126,15 +126,15 @@ If you have a sign-up or opt-in page, it&apos;s better to track the referral the
 ```html 
 &lt;script&gt;
 function getFPTid() {     
-    return window.FPROM && window.FPROM.data.tid;   
+  return window.FPROM && window.FPROM.data.tid;   
 }
 
 Paddle.Checkout.open({
-    ...
-    customData: {
-        &quot;fp_tid&quot;: getFPTid(),
-        &quot;email&quot;:&quot;user email goes here&quot;
-    }
+  ...
+  customData: {
+    &quot;fp_tid&quot;: getFPTid(),
+    &quot;email&quot;:&quot;user email goes here&quot;
+  }
 })
 &lt;/script&gt;
 ```
@@ -144,14 +144,14 @@ Alteratively you can use Paddles eventCallback function to send the referral det
 ```html 
 &lt;script&gt;
 Paddle.Initialize({
-    ...
-    eventCallback: function (eventData) {
-        if (eventData.name === &quot;checkout.completed&quot;) {
-            var email = eventData.data.customer.email;
-            var uid = eventData.data.customer.id;
-            fpr(&quot;referral&quot;, { email, uid })
-        }
+  ...
+  eventCallback: function (eventData) {
+    if (eventData.name === &quot;checkout.completed&quot;) {
+      var email = eventData.data.customer.email;
+      var uid = eventData.data.customer.id;
+      fpr(&quot;referral&quot;, { email, uid })
     }
+  }
 })
 &lt;/script&gt;
 ```
@@ -165,18 +165,18 @@ Paddle.Initialize({
 ```html 
 &lt;script&gt;
 function getFPTid() {     
-    return window.FPROM && window.FPROM.data.tid;   
+  return window.FPROM && window.FPROM.data.tid;   
 }
 
 Paddle.Checkout.open({
-    settings: {
-        theme: &quot;light&quot;,
-    },
-    product:XXXXXXX,
-    passthrough: JSON.stringify({
-        &quot;fp_tid&quot;: getFPTid(),
-        &quot;email&quot;:&quot;user email goes here&quot; 
-    })
+  settings: {
+    theme: &quot;light&quot;,
+  },
+  product:XXXXXXX,
+  passthrough: JSON.stringify({
+    &quot;fp_tid&quot;: getFPTid(),
+    &quot;email&quot;:&quot;user email goes here&quot; 
+  })
 });
 &lt;/script&gt;
 ```
@@ -186,14 +186,14 @@ Alteratively you can use Paddles eventCallback function to send the referral det
 ```html
 &lt;script&gt;
 Paddle.Setup({ 
-    ....,
-    eventCallback:function(data){
-     if (data.event === &quot;Checkout.Complete&quot;) {
-       const email = data.eventData.user.email;
-       const  uid = data.eventData.user.id;
-       fpr(&quot;referral&quot;,{email,uid});
-     }
+  ....,
+  eventCallback:function(data){
+    if (data.event === &quot;Checkout.Complete&quot;) {
+      const email = data.eventData.user.email;
+      const  uid = data.eventData.user.id;
+      fpr(&quot;referral&quot;,{email,uid});
     }
+  }
 });
 &lt;/script&gt;
 ```

@@ -29,18 +29,18 @@ fpr(&quot;click&quot;);
 
 ```html
 &lt;script&gt;
-  function set_fprom(){
-    console.log(&apos;loaded&apos;);
-    jQuery(document).on(&apos;mousedown touchstart&apos;,&apos;.one_click_one_price_checkout,.js_next_step_button,.kartra_optin_submit_btn,.js_kartra_language_submit_payment&apos;, function(){
-      fpr(&quot;referral&quot;,{email: jQuery(&apos;input[name=&quot;email&quot;]&apos;).val(), uid:&quot;&quot;})
-    });
-  }
+function set_fprom(){
+  console.log(&apos;loaded&apos;);
+  jQuery(document).on(&apos;mousedown touchstart&apos;,&apos;.one_click_one_price_checkout,.js_next_step_button,.kartra_optin_submit_btn,.js_kartra_language_submit_payment&apos;, function(){
+    fpr(&quot;referral&quot;,{email: jQuery(&apos;input[name=&quot;email&quot;]&apos;).val(), uid:&quot;&quot;})
+  });
+}
 
-  if (window.attachEvent){
-    window.attachEvent(&apos;onload&apos;, set_fprom);
-  } else{
-    window.addEventListener(&apos;load&apos;, set_fprom, false);
-  }
+if (window.attachEvent){
+  window.attachEvent(&apos;onload&apos;, set_fprom);
+} else{
+  window.addEventListener(&apos;load&apos;, set_fprom, false);
+}
 &lt;/script&gt;
 ```
 

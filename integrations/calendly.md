@@ -9,8 +9,8 @@ This integration is for users who have custom websites and have Calendly added. 
 
 ```html
 &lt;script&gt;(function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]==&apos;set&apos;?&apos;unshift&apos;:&apos;push&apos;](arguments);};})(window);
-  fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
-  fpr(&quot;click&quot;);
+fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
+fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
 ```
@@ -39,21 +39,21 @@ fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
 &lt;script&gt;
-    function sendReferralToFirstPromoter() {
-      if (window.fpr) {
-          var urlString = decodeURI(window.location.href);
-          var emailFromUrl = new URLSearchParams(urlString).get(&quot;invitee_email&quot;);
-          if (emailFromUrl) {
-            fpr(&quot;referral&quot;, { email: emailFromUrl });
-          }
-      }
+function sendReferralToFirstPromoter() {
+  if (window.fpr) {
+    var urlString = decodeURI(window.location.href);
+    var emailFromUrl = new URLSearchParams(urlString).get(&quot;invitee_email&quot;);
+    if (emailFromUrl) {
+      fpr(&quot;referral&quot;, { email: emailFromUrl });
     }
-    if (window.attachEvent) {
-      window.attachEvent(&quot;onload&quot;, sendReferralToFirstPromoter);
-    }
-    else {
-      window.addEventListener(&quot;load&quot;, sendReferralToFirstPromoter, false);
-    }
+  }
+}
+if (window.attachEvent) {
+  window.attachEvent(&quot;onload&quot;, sendReferralToFirstPromoter);
+}
+else {
+  window.addEventListener(&quot;load&quot;, sendReferralToFirstPromoter, false);
+}
 &lt;/script&gt;
 ```
 
