@@ -73,7 +73,7 @@ Your full code should look like this
 &lt;script&gt;
 hbspt.forms.create({
   region: &quot;na1&quot;,
-  ...
+  // ...
 
   onFormSubmit: function ($form) {
     var email = $form.querySelector(&apos;input[name=&quot;email&quot;]&apos;).value;

@@ -55,7 +55,7 @@ function getFPTid() {
 }
 
 Paddle.Checkout.open({
-    ...
+    // ...
     customData: {
         &quot;fp_tid&quot;: getFPTid(),
         &quot;email&quot;: &quot;user email goes here&quot;
@@ -67,7 +67,7 @@ Alternatively, use Paddle&apos;s eventCallback to send the referral when the che
 
 &lt;script&gt;
 Paddle.Initialize({
-    ...
+    // ...
     eventCallback: function (eventData) {
         if (eventData.name === &quot;checkout.completed&quot;) {
             var email = eventData.data.customer.email;
@@ -102,7 +102,7 @@ Alternatively, use Paddle&apos;s eventCallback in Paddle.Setup to send the refer
 
 &lt;script&gt;
 Paddle.Setup({
-    ...
+    // ...
     eventCallback: function (data) {
      if (data.event === &quot;Checkout.Complete&quot;) {
        const email = data.eventData.user.email;
@@ -130,7 +130,7 @@ function getFPTid() {
 }
 
 Paddle.Checkout.open({
-  ...
+  // ...
   customData: {
     &quot;fp_tid&quot;: getFPTid(),
     &quot;email&quot;:&quot;user email goes here&quot;
@@ -144,7 +144,7 @@ Alteratively you can use Paddles eventCallback function to send the referral det
 ```html 
 &lt;script&gt;
 Paddle.Initialize({
-  ...
+  // ...
   eventCallback: function (eventData) {
     if (eventData.name === &quot;checkout.completed&quot;) {
       var email = eventData.data.customer.email;
@@ -186,7 +186,7 @@ Alteratively you can use Paddles eventCallback function to send the referral det
 ```html
 &lt;script&gt;
 Paddle.Setup({ 
-  ...
+  // ...
   eventCallback:function(data){
     if (data.event === &quot;Checkout.Complete&quot;) {
       const email = data.eventData.user.email;

@@ -42,14 +42,14 @@ For this approach we will:
 
 ```js {noCopy}
 import axios from axios;
-...
+// ...
 
 function getFPTid() {
   return window.FPROM &amp;&amp; window.FPROM.data.tid;
 }
 function submitForm(){
   axios.post(&quot;request to backend&quot;,{
-    ...
+    // ...
     fp_tid: getFPTid(),
   })
 }
@@ -60,14 +60,14 @@ function submitForm(){
 
 ```js {noCopy}
 //express js server-side.js
-...
+// ...
 const bodyParser = require(&quot;body-parser&quot;);
 app.use(bodyParser.json());
 
 app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
   const tid = req.body.fp_tid;
   const session = await stripe.checkout.sessions.create({
-    ...
+    // ...
     success_url: &apos;https://example.com/success&apos;,
     cancel_url: &apos;https://example.com/cancel&apos;,
     metadata: {
@@ -82,7 +82,7 @@ Alternatively if you are not checking out instantly but creating the customer in
 
 ```js {noCopy}
 //express js server-side.js
-...
+// ...
 const bodyParser = require(&quot;body-parser&quot;);
 app.use(bodyParser.json());
 
@@ -116,7 +116,7 @@ app.use(cookieParser());
 app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
   const tid = req.cookies[&apos;_fprom_tid&apos;];
   const session = await stripe.checkout.sessions.create({
-    ...
+    // ...
     success_url: &apos;https://example.com/success&apos;,
     cancel_url: &apos;https://example.com/cancel&apos;,
     metadata: {
@@ -132,7 +132,7 @@ Alternatively if creating the customer in stripe and not checking out instantly 
 
 ```js {noCopy}
 //express js server-side.js
-...
+// ...
 const cookieParser = require(&apos;cookie-parser&apos;);
 app.use(cookieParser());
 app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
