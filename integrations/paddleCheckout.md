@@ -102,7 +102,7 @@ Alternatively, use Paddle&apos;s eventCallback in Paddle.Setup to send the refer
 
 &lt;script&gt;
 Paddle.Setup({
-    ...,
+    ...
     eventCallback: function (data) {
      if (data.event === &quot;Checkout.Complete&quot;) {
        const email = data.eventData.user.email;
@@ -186,7 +186,7 @@ Alteratively you can use Paddles eventCallback function to send the referral det
 ```html
 &lt;script&gt;
 Paddle.Setup({ 
-  ....,
+  ...
   eventCallback:function(data){
     if (data.event === &quot;Checkout.Complete&quot;) {
       const email = data.eventData.user.email;
