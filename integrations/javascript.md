@@ -74,7 +74,7 @@ For Nuxt you need to use the useHead composable.
   &lt;script setup&gt;
   useHead({
     script: [
-      { src: &quot;fprmain.js&quot; }
+      { src: &quot;fprmain.js&quot; },
       { async: true,
         src: &quot;https://cdn.firstpromoter.com/fpr.js&quot;,
       }, 
