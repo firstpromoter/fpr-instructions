@@ -41,7 +41,7 @@ For this approach we will:
 1. Get the `tid` value and send it as part of a request to the backend.
 
 ```js {noCopy}
-import axios from axios;
+import axios from &quot;axios&quot;;
 // ...
 
 function getFPTid() {

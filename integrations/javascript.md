@@ -281,10 +281,10 @@ function submitForm(){
     //Make request to FirstPromoter
     sendEmailToFirstPromoter();
 
-  }).catch (error) {
+  }).catch((error) => {
     console.error(&quot;Registration failed:&quot;, error);
     // Handle error (e.g., show error message to user)
-  }  
+  });
 }
 &lt;/script&gt;
 ```
