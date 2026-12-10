@@ -19,13 +19,13 @@ Select Sites > Pages > Funnel Pages > click on the page you want to add the scri
 
 ```html
 &lt;script&gt;(function (w) {
-      w.fpr = w.fpr || function () {
-         w.fpr.q = w.fpr.q || [];
-         w.fpr.q[arguments[0] == 'set' ? 'unshift' : 'push'](arguments);
-      };
-   })(window);
-   fpr(&quot;init&quot;, {cid: &quot;{{ me.company.cid }}&quot;});
-   fpr(&quot;click&quot;);
+  w.fpr = w.fpr || function () {
+    w.fpr.q = w.fpr.q || [];
+    w.fpr.q[arguments[0] == 'set' ? 'unshift' : 'push'](arguments);
+  };
+})(window);
+fpr(&quot;init&quot;, {cid: &quot;{{ me.company.cid }}&quot;});
+fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.clickfunnels.js&quot; async&gt;&lt;/script&gt;
 ```

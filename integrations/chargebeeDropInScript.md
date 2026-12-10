@@ -16,8 +16,8 @@ For most websites, you can simply insert the script on the public `index.html` f
 
 ```html
 &lt;script&gt;(function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]==&apos;set&apos;?&apos;unshift&apos;:&apos;push&apos;](arguments);};})(window);
-  fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
-  fpr(&quot;click&quot;);
+fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); 
+fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
 ```
@@ -33,30 +33,30 @@ For most websites, you can simply insert the script on the public `index.html` f
 
 ```html
 &lt;script&gt;
-  function getFPTid() {
-    return window.FPROM &amp;&amp; window.FPROM.data.tid || (&#39;fp_&#39; + (new Date).getTime());
+function getFPTid() {
+  return window.FPROM &amp;&amp; window.FPROM.data.tid || (&#39;fp_&#39; + (new Date).getTime());
+}
+var chargebeeInstance;
+var counter = 0;
+var chargebeeTrackFunc = function () {
+  var tid = getFPTid();
+  try {
+    chargebeeInstance = Chargebee.getInstance();
   }
-  var chargebeeInstance;
-  var counter = 0;
-  var chargebeeTrackFunc = function () {
-    var tid = getFPTid();
-    try {
-      chargebeeInstance = Chargebee.getInstance();
-    }
-    catch (err) { };
-    if (tid &amp;&amp; chargebeeInstance) {
-      var cart = chargebeeInstance.getCart();
-      cart.setCustomer({ cf_tid: tid });
-    }
-  };
-  var stateCheck = setInterval(function () {
-    if ((document.readyState === &quot;complete&quot; &amp;&amp; chargebeeInstance) || counter === 20) {
-      chargebeeTrackFunc();
-      clearInterval(stateCheck);
-      counter = 0;
-    }
-    counter++;
-  }, 100);
+  catch (err) { };
+  if (tid &amp;&amp; chargebeeInstance) {
+    var cart = chargebeeInstance.getCart();
+    cart.setCustomer({ cf_tid: tid });
+  }
+};
+var stateCheck = setInterval(function () {
+  if ((document.readyState === &quot;complete&quot; &amp;&amp; chargebeeInstance) || counter === 20) {
+    chargebeeTrackFunc();
+    clearInterval(stateCheck);
+    counter = 0;
+  }
+  counter++;
+}, 100);
 &lt;/script&gt;
 ```
 

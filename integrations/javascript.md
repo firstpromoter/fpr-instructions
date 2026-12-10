@@ -74,8 +74,8 @@ For Nuxt you need to use the useHead composable.
   &lt;script setup&gt;
   useHead({
     script: [
-    { src: &quot;fprmain.js&quot; }
-  { async: true,
+      { src: &quot;fprmain.js&quot; },
+      { async: true,
         src: &quot;https://cdn.firstpromoter.com/fpr.js&quot;,
       }, 
     ],
@@ -189,33 +189,33 @@ If you are having a simple form on your website, you can capture the email from 
 ```html
 &lt;script&gt;
 
-  function validateEmail(email) {
-    var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
-    if (email) return emailReg.test(email);
-    return false;
-  }
+function validateEmail(email) {
+  var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+  if (email) return emailReg.test(email);
+  return false;
+}
 
-  function sendLeadToFP(){
-      var emailInput = document.querySelector(&apos;input[type=&quot;email&quot;],input[name=&quot;email&quot;]&apos;);
-      var submitButton = document.querySelector(&quot;button[type=&apos;submit&apos;],input[type=&apos;submit&apos;]&quot;);
-      
-      //use the mousedown or touchstart event to prevent overwriting the default click event.
-      [&quot;mousedown&quot;, &quot;touchstart&quot;].forEach(function (event) {
-        submitButton.addEventListener(event, function () {
-          if (validateEmail(emailInput.value)) {
-            fpr(&quot;referral&quot;, {
-              email: emailInput.value,
-            });
-          }
+function sendLeadToFP(){
+  var emailInput = document.querySelector(&apos;input[type=&quot;email&quot;],input[name=&quot;email&quot;]&apos;);
+  var submitButton = document.querySelector(&quot;button[type=&apos;submit&apos;],input[type=&apos;submit&apos;]&quot;);
+
+  //use the mousedown or touchstart event to prevent overwriting the default click event.
+  [&quot;mousedown&quot;, &quot;touchstart&quot;].forEach(function (event) {
+    submitButton.addEventListener(event, function () {
+      if (validateEmail(emailInput.value)) {
+        fpr(&quot;referral&quot;, {
+          email: emailInput.value,
         });
-      });
-  }
+      }
+    });
+  });
+}
 
-  if (window.attachEvent) {
-      window.attachEvent(&quot;onload&quot;, sendLeadToFP);
-  } else {
-      window.addEventListener(&quot;load&quot;, sendLeadToFP, false);
-  }
+if (window.attachEvent) {
+  window.attachEvent(&quot;onload&quot;, sendLeadToFP);
+} else {
+  window.addEventListener(&quot;load&quot;, sendLeadToFP, false);
+}
 &lt;/script&gt;
 ```
 ~~~
@@ -227,10 +227,10 @@ If you are using a checkout plugin or service that appends the email to the than
 
 ```html
 &lt;script&gt;
-  function getParam(param){
-    return new URLSearchParams(window.location.search).get(param);
-  }
-  fpr(&quot;referral&quot;,{email: getParam(&quot;email&quot;)})
+function getParam(param){
+  return new URLSearchParams(window.location.search).get(param);
+}
+fpr(&quot;referral&quot;,{email: getParam(&quot;email&quot;)})
 &lt;/script&gt;
 ```
 
@@ -260,32 +260,32 @@ For Vue you can make the call on a success callback function or even on a click 
 &lt;/template&gt;
 
 &lt;script setup &gt;
-  import {reactive} from &quot;vue&quot;;
-  import axios from &quot;axios&quot;; //for making requests to your backend
+import {reactive} from &quot;vue&quot;;
+import axios from &quot;axios&quot;; //for making requests to your backend
 
-  const data = reactive({
-    firstName:&quot;&quot;,
-    lastName:&quot;&quot;,
-    email:&quot;&quot;,
-    password:&quot;&quot;,
+const data = reactive({
+  firstName:&quot;&quot;,
+  lastName:&quot;&quot;,
+  email:&quot;&quot;,
+  password:&quot;&quot;,
+});
+
+function sendEmailToFirstPromoter(){
+  window.fpr(&quot;referral&quot;,{email: data.email})
+}
+
+function submitForm(){
+  axios.post(&quot;/backend-service/register&quot;,{data}).then((response)=&gt;{
+    console.log(response.data); // Log the response data
+
+    //Make request to FirstPromoter
+    sendEmailToFirstPromoter();
+
+  }).catch((error) => {
+    console.error(&quot;Registration failed:&quot;, error);
+    // Handle error (e.g., show error message to user)
   });
-
-  function sendEmailToFirstPromoter(){
-     window.fpr(&quot;referral&quot;,{email: data.email})
-  }
-
-  function submitForm(){
-    axios.post(&quot;/backend-service/register&quot;,{data}).then((response)=&gt;{
-      console.log(response.data); // Log the response data
-
-      //Make request to FirstPromoter
-      sendEmailToFirstPromoter();
-
-    }).catch (error) {
-      console.error(&quot;Registration failed:&quot;, error);
-      // Handle error (e.g., show error message to user)
-    }  
-  }
+}
 &lt;/script&gt;
 ```
 ~~~
@@ -343,28 +343,28 @@ function RegistrationForm() {
         value={formData.firstName}
         onChange={handleInputChange}
         placeholder=&quot;First Name&quot;
-      /&gt;
+        /&gt;
       &lt;input
         type=&quot;text&quot;
         name=&quot;lastName&quot;
         value={formData.lastName}
         onChange={handleInputChange}
         placeholder=&quot;Last Name&quot;
-      /&gt;
+        /&gt;
       &lt;input
         type=&quot;email&quot;
         name=&quot;email&quot;
         value={formData.email}
         onChange={handleInputChange}
         placeholder=&quot;Email&quot;
-      /&gt;
+        /&gt;
       &lt;input
         type=&quot;password&quot;
         name=&quot;password&quot;
         value={formData.password}
         onChange={handleInputChange}
         placeholder=&quot;Password&quot;
-      /&gt;
+        /&gt;
       &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
     &lt;/form&gt;
   );

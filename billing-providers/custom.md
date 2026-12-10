@@ -59,7 +59,7 @@ If you&apos;d rather not wire this up by hand, copy the prompt below and paste i
 
   //backend.js
   const axios = require(&apos;axios&apos;);
-  ...
+  // ...
   //this code can go into your payment flow
   // to make this cleaner you can extract it into a function
 

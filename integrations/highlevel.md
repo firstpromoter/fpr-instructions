@@ -34,32 +34,32 @@ fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.highlevel.js&quot; async&gt;&lt;/script&gt;
 &lt;script&gt;
-  function getFPTid() {
-    return window.FPROM &amp;&amp; window.FPROM.data.tid;
+function getFPTid() {
+  return window.FPROM &amp;&amp; window.FPROM.data.tid;
+}
+function initializeFPRBuyLinks() {
+  console.log(&quot;initialized fpr on buy links&quot;);
+  setTimeout(function () {
+    var buyStripeLinks = document.querySelectorAll(
+      &apos;a[href^=&quot;https://buy.stripe.com/&quot;]&apos;
+    );
+    buyStripeLinks.forEach(function (link) {
+      var oldBuyStripeUrl = link.getAttribute(&quot;href&quot;);
+      var tid = getFPTid();
+      if (tid) {
+        var url = new URL(oldBuyStripeUrl);
+        url.searchParams.set(&apos;client_reference_id&apos;, tid);
+        link.setAttribute(&quot;href&quot;, url.toString());
+      }
+    });
+  }, 1000);
+}
+var stateCheck = setInterval(() =&gt; {
+  if (document.readyState === &quot;complete&quot;) {
+    clearInterval(stateCheck);
+    initializeFPRBuyLinks();
   }
-  function initializeFPRBuyLinks() {
-    console.log(&quot;initialized fpr on buy links&quot;);
-    setTimeout(function () {
-      var buyStripeLinks = document.querySelectorAll(
-        &apos;a[href^=&quot;https://buy.stripe.com/&quot;]&apos;
-      );
-      buyStripeLinks.forEach(function (link) {
-        var oldBuyStripeUrl = link.getAttribute(&quot;href&quot;);
-        var tid = getFPTid();
-        if (tid) {
-          var url = new URL(oldBuyStripeUrl);
-          url.searchParams.set(&apos;client_reference_id&apos;, tid);
-          link.setAttribute(&quot;href&quot;, url.toString());
-        }
-      });
-    }, 1000);
-  }
-  var stateCheck = setInterval(() =&gt; {
-    if (document.readyState === &quot;complete&quot;) {
-      clearInterval(stateCheck);
-      initializeFPRBuyLinks();
-    }
-  }, 100);
+}, 100);
 &lt;/script&gt;
 
 ```

@@ -1,6 +1,6 @@
 # Tracking using Stripe Checkout
 
-This guide is for users using [Stripe Checkout feature](https://stripe.com/en-ro/payments/checkout). You should have a checkout page similar to [this](https://b.stripecdn.com/docs-statics-srv/assets/overview.6a4ea4b380bea93a5be8a820f3eb7c35.gif). Otherwise, select our JavaScript option.
+This guide is for users using [Stripe Checkout feature](https://stripe.com/checkout). You should have a checkout page similar to [this](https://b.stripecdn.com/docs-statics-srv/assets/overview.6a4ea4b380bea93a5be8a820f3eb7c35.gif). Otherwise, select our JavaScript option.
 
 ## Main tracking script
 
@@ -13,7 +13,7 @@ For most websites, you can simply insert the script on the public `index.html` f
 
 ```html
 &lt;script&gt;(function(w){w.fpr=w.fpr||function(){w.fpr.q =
-w.fpr.q||[];w.fpr.q[arguments[0]==&apos;set&apos;?&apos;unshift&apos;:&apos;push&apos;](arguments);};})(window);
+  w.fpr.q||[];w.fpr.q[arguments[0]==&apos;set&apos;?&apos;unshift&apos;:&apos;push&apos;](arguments);};})(window);
 fpr(&quot;init&quot;, {cid:&quot;{{ me.company.cid }}&quot;}); fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
@@ -41,17 +41,17 @@ For this approach we will:
 1. Get the `tid` value and send it as part of a request to the backend.
 
 ```js {noCopy}
-import axios from axios;
-...
+import axios from &quot;axios&quot;;
+// ...
 
 function getFPTid() {
-    return window.FPROM &amp;&amp; window.FPROM.data.tid;
+  return window.FPROM &amp;&amp; window.FPROM.data.tid;
 }
 function submitForm(){
-    axios.post(&quot;request to backend&quot;,{
-        ...
-        fp_tid: getFPTid(),
-    })
+  axios.post(&quot;request to backend&quot;,{
+    // ...
+    fp_tid: getFPTid(),
+  })
 }
 
 ```
@@ -59,42 +59,42 @@ function submitForm(){
 2. On the backend we will retrieve `fp_tid` the tid and make our request to stripe checkout session.
 
 ```js {noCopy}
-    //express js server-side.js
-    ...
-    const bodyParser = require(&quot;body-parser&quot;);
-    app.use(bodyParser.json());
+//express js server-side.js
+// ...
+const bodyParser = require(&quot;body-parser&quot;);
+app.use(bodyParser.json());
 
-    app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
-    const tid = req.body.fp_tid;
-    const session = await stripe.checkout.sessions.create({
-        ...
-        success_url: &apos;https://example.com/success&apos;,
-        cancel_url: &apos;https://example.com/cancel&apos;,
-        metadata: {
-            fp_tid: tid
-        }
-    })
-    res.json({ id: session.id });
-    });
+app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
+  const tid = req.body.fp_tid;
+  const session = await stripe.checkout.sessions.create({
+    // ...
+    success_url: &apos;https://example.com/success&apos;,
+    cancel_url: &apos;https://example.com/cancel&apos;,
+    metadata: {
+      fp_tid: tid
+    }
+  })
+  res.json({ id: session.id });
+});
 ```
 
 Alternatively if you are not checking out instantly but creating the customer in stripe. You can pass the tid as part of the customer metadata
 
 ```js {noCopy}
-    //express js server-side.js
-    ...
-    const bodyParser = require(&quot;body-parser&quot;);
-    app.use(bodyParser.json());
+//express js server-side.js
+// ...
+const bodyParser = require(&quot;body-parser&quot;);
+app.use(bodyParser.json());
 
-    app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
-        const tid = req.body.fp_tid;
-        const customer = await stripe.customers.create({
-            email: &apos;customer@example.com&apos;,
-            metadata: {
-                fp_tid: tid,
-            }
-        });
-    });
+app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
+  const tid = req.body.fp_tid;
+  const customer = await stripe.customers.create({
+    email: &apos;customer@example.com&apos;,
+    metadata: {
+      fp_tid: tid,
+    }
+  });
+});
 ```
 
 ~~~~
@@ -114,16 +114,16 @@ _Doing this may vary depending on your setup._ Below is an example for Node.js:
 const cookieParser = require(&apos;cookie-parser&apos;);
 app.use(cookieParser());
 app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
-   const tid = req.cookies[&apos;_fprom_tid&apos;];
-   const session = await stripe.checkout.sessions.create({
-      ...
-      success_url: &apos;https://example.com/success&apos;,
-      cancel_url: &apos;https://example.com/cancel&apos;,
-      metadata: {
-        fp_tid: tid
-      }
-   })
-   res.json({ id: session.id });
+  const tid = req.cookies[&apos;_fprom_tid&apos;];
+  const session = await stripe.checkout.sessions.create({
+    // ...
+    success_url: &apos;https://example.com/success&apos;,
+    cancel_url: &apos;https://example.com/cancel&apos;,
+    metadata: {
+      fp_tid: tid
+    }
+  })
+  res.json({ id: session.id });
 });
 
 ```
@@ -131,19 +131,19 @@ app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
 Alternatively if creating the customer in stripe and not checking out instantly but. You can pass the tid as part of the customer metadata
 
 ```js {noCopy}
-    //express js server-side.js
-    ...
-    const cookieParser = require(&apos;cookie-parser&apos;);
-    app.use(cookieParser());
-    app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
-    const tid = req.cookies[&apos;_fprom_tid&apos;];
-    const customer = await stripe.customers.create({
-            email: &apos;customer@example.com&apos;,
-            metadata: {
-                fp_tid: tid
-            }
-    });
-    res.json({ id: session.id });
+//express js server-side.js
+// ...
+const cookieParser = require(&apos;cookie-parser&apos;);
+app.use(cookieParser());
+app.post(&apos;/create-checkout-session&apos;, async (req, res) =&gt; {
+  const tid = req.cookies[&apos;_fprom_tid&apos;];
+  const customer = await stripe.customers.create({
+    email: &apos;customer@example.com&apos;,
+    metadata: {
+      fp_tid: tid
+    }
+  });
+  res.json({ id: session.id });
 });
 ```
 ~~~~

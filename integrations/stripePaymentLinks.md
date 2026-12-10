@@ -20,34 +20,34 @@ fpr(&quot;click&quot;);
 &lt;/script&gt;
 &lt;script src=&quot;https://cdn.firstpromoter.com/fpr.js&quot; async&gt;&lt;/script&gt;
 &lt;script&gt;
-    function getFPTid() {
-      return window.FPROM &amp;&amp; window.FPROM.data.tid;
-    }
-    function initializeFPRPaymentLinks() {
-      console.log(&quot;initialized fpr on payment links&quot;);
-      setTimeout(function () {
-        var stripePaymentLinks = document.querySelectorAll(
-          &apos;a[href^=&quot;https://buy.stripe.com/&quot;]&apos;
-        );
-        stripePaymentLinks.forEach(function (link) {
-          // Get current url
-          var oldStripePaymentUrl = link.getAttribute(&quot;href&quot;); 
-          // Get the tid
-          var tid = getFPTid();
-          if (tid) {
-            var url = new URL(oldStripePaymentUrl);
-            url.searchParams.set(&apos;client_reference_id&apos;, tid);
-            link.setAttribute(&quot;href&quot;, url.toString());
-          }
-        });
-      }, 800);
-    }
-    if (window.attachEvent) {
-      window.attachEvent(&quot;onload&quot;, initializeFPRPaymentLinks);
-    } else {
-      window.addEventListener(&quot;load&quot;, initializeFPRPaymentLinks, false);
-    }
-  &lt;/script&gt;
+function getFPTid() {
+  return window.FPROM &amp;&amp; window.FPROM.data.tid;
+}
+function initializeFPRPaymentLinks() {
+  console.log(&quot;initialized fpr on payment links&quot;);
+  setTimeout(function () {
+    var stripePaymentLinks = document.querySelectorAll(
+      &apos;a[href^=&quot;https://buy.stripe.com/&quot;]&apos;
+    );
+    stripePaymentLinks.forEach(function (link) {
+      // Get current url
+      var oldStripePaymentUrl = link.getAttribute(&quot;href&quot;); 
+      // Get the tid
+      var tid = getFPTid();
+      if (tid) {
+        var url = new URL(oldStripePaymentUrl);
+        url.searchParams.set(&apos;client_reference_id&apos;, tid);
+        link.setAttribute(&quot;href&quot;, url.toString());
+      }
+    });
+  }, 800);
+}
+if (window.attachEvent) {
+  window.attachEvent(&quot;onload&quot;, initializeFPRPaymentLinks);
+} else {
+  window.addEventListener(&quot;load&quot;, initializeFPRPaymentLinks, false);
+}
+&lt;/script&gt;
 ```
 
 @[trackingtest]("click")

@@ -74,8 +74,8 @@ For Nuxt you need to use the useHead composable.
   &lt;script setup&gt;
   useHead({
     script: [
-    { src: &quot;fprmain.js&quot; }
-  { async: true,
+      { src: &quot;fprmain.js&quot; },
+      { async: true,
         src: &quot;https://cdn.firstpromoter.com/fpr.js&quot;,
       }, 
     ],
@@ -165,7 +165,7 @@ To track referrals using the API, you'll need to have access to the browser cook
 ```js {noCopy}
 //backend.js
 const cookieParser = require(&apos;cookie-parser&apos;); 
-...
+// ...
 app.use(cookieParser());
 const tid = req.cookies[&apos;_fprom_tid&apos;];
 ```
@@ -189,7 +189,7 @@ ip            no                        IP of the visitor
 
 //backend.js
 const axios = require('axios');
-...
+// ...
 //this code can go into your sign up flow
 // to make this cleaner you can extract it into a function
 

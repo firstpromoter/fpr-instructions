@@ -31,10 +31,10 @@ fpr(&quot;click&quot;);
 ```html
 &lt;script&gt; 
 function set_fprom(){
-    $(document).on(&apos;mousedown touchstart&apos;,&apos;div[data-widget-id=&quot;internal-core_fields_buy_button&quot;]&apos;, function(){
-      fpr(&quot;referral&quot;,{email: $(&apos;input[name=&quot;customer.email&quot;]&apos;).val(), uid:&quot;&quot;})
-    });
- }
+  $(document).on(&apos;mousedown touchstart&apos;,&apos;div[data-widget-id=&quot;internal-core_fields_buy_button&quot;]&apos;, function(){
+    fpr(&quot;referral&quot;,{email: $(&apos;input[name=&quot;customer.email&quot;]&apos;).val(), uid:&quot;&quot;})
+  });
+}
 if (window.attachEvent){
   window.attachEvent(&apos;onload&apos;, set_fprom);
 }else{
@@ -47,7 +47,7 @@ if (window.attachEvent){
 
 ```html
 &lt;script&gt;
- fpr(&quot;referral&quot;,{email: _thrive_order.customer.email})
+fpr(&quot;referral&quot;,{email: _thrive_order.customer.email})
 &lt;/script&gt; 
 ```
 

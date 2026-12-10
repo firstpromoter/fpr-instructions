@@ -24,7 +24,7 @@ For example, if your confirmation/thank-you page URL is `https://your-website.co
 https://your-website.com/thankyou?email=@email
 ```
 
-[Learn more about using variables in redirect links](https://help.typeform.com/hc/en-us/articles/4414707303700-Use-variables-in-redirect-links)
+[Learn more about using variables in redirect links](https://help.typeform.com/hc/articles/4414707303700-Use-variables-in-redirect-links)
 
 
 ### 3. Set Up Redirect in Typeform
@@ -50,18 +50,18 @@ function sendReferralToFirstPromoter() {
   var url = new URL(urlString);
 
   if(url.searchParams.has(&quot;email&quot;)){
-     var emailFromUrl = url.searchParams.get(&quot;email&quot;);
-      if (emailFromUrl){
-         if (window.fpr) window.fpr(&quot;referral&quot;, { email: emailFromUrl });
-      }
+    var emailFromUrl = url.searchParams.get(&quot;email&quot;);
+    if (emailFromUrl){
+      if (window.fpr) window.fpr(&quot;referral&quot;, { email: emailFromUrl });
+    }
   }
 }
 
 var stateDocumentCheck = setInterval(function(){
-    if (document.readyState === &quot;complete&quot;) {
-       clearInterval(stateDocumentCheck);
-       sendReferralToFirstPromoter();
-    }
+  if (document.readyState === &quot;complete&quot;) {
+    clearInterval(stateDocumentCheck);
+    sendReferralToFirstPromoter();
+  }
 }, 100);
 &lt;/script&gt;
 ```
